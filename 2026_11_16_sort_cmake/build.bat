@@ -13,7 +13,7 @@ set BUILD_SUFFIX=ninja
 chcp 65001
 
 set BUILD_FOLDER=build_%BUILD_SUFFIX%
-set SOURCE_FOLDER=src
+set SOURCE_FOLDER=.
 
 pushd "%~dp0" || exit /b 1
 cmake -S "%SOURCE_FOLDER%" -B "%BUILD_FOLDER%" -G "%BUILD_TYPE%" -DCMAKE_BUILD_TYPE=Release

@@ -19,7 +19,8 @@ set(SORTS
 )
 
 foreach(name IN LISTS SORTS)
-    add_executable(test_${name} test_${name}.cpp)
-    target_link_libraries(test_${name} PRIVATE gtest_main ${SORT_LIB})
-    add_test(NAME test_${name} COMMAND test_${name})
+    set(TEST_TARGET test_${name})
+    add_executable(${TEST_TARGET} test_${name}.cpp)
+    target_link_libraries(${TEST_TARGET} PRIVATE gtest_main ${SORT_LIB})
+    add_test(NAME ${TEST_TARGET} COMMAND ${TEST_TARGET})
 endforeach()
